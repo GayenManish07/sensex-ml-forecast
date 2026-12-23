@@ -27,22 +27,9 @@ Predicting equity closing prices is challenging because financial time series ar
 
 ## End-to-End Pipeline Architecture
 
-```mermaid
-flowchart LR
-    A["Wikipedia BSE SENSEX Page"] -->|"requests + BeautifulSoup"| B["30 SENSEX Tickers (table1.csv)"]
-    B --> C["Target Equities (yfinance 1d)"]
-    M["Macro & Index Tickers (GOLD, CL=F, USDINR=X, ^NSEI)"] -->|"yfinance 1d"| D["Date-Aligned Merge & dropna()"]
-    C --> D
-    D --> E["Target Shift: NEXT CLOSE = Close.shift(-1)"]
-    E --> F["EDA: Price & % Return vs NIFTY 50"]
-    E --> G["80/20 Random Split + 3-Fold GridSearchCV"]
-    G --> H["Tuned Classical Models: Ridge / Random Forest / AdaBoost"]
-    E --> I["Chronological Split: Train (2017/2019-Sep 2023) to Test (Oct-Nov 2023)"]
-    H -->|"Selected Ridge Params"| I
-    I --> J["Out-of-Time Evaluation: MSE, R² & Forecast Plots"]
-```
+![End-to-End Classical ML Pipeline Architecture](assets/pipeline-architecture.png)
 
-For detailed architecture diagrams, function lineage across notebook cells, and execution flow, see [docs/architecture.md](docs/architecture.md).
+For detailed architecture diagrams, runtime data alignment sequence flow, and function lineage across notebook cells, see [docs/architecture.md](docs/architecture.md).
 
 ---
 
@@ -163,7 +150,10 @@ For cell-by-cell execution order and caveats to watch out for when re-running, c
 sensex-ml-forecast/
 ├── DSE315_Project_MG_21161_SP_21273.ipynb   # Original 44-cell Colab notebook (untouched)
 ├── README.md                                # Project showcase & high-level summary
-├── assets/                                  # 6 key plots decoded read-only from notebook outputs
+├── assets/                                  # Custom architecture diagrams + 6 notebook result plots
+│   ├── pipeline-architecture.png            # End-to-end classical ML pipeline diagram
+│   ├── data-alignment-flow.png              # Runtime data ingestion & calendar alignment sequence
+│   ├── notebook-lineage.png                 # gridsearch_on_train() & test_data_real() version evolution
 │   ├── hdfcbank-ridge-gridsearch-scatter.png
 │   ├── hdfcbank-test-forecast.png
 │   ├── hdfcbank-train-fit.png
