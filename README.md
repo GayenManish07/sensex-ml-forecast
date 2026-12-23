@@ -149,6 +149,7 @@ For cell-by-cell execution order and caveats to watch out for when re-running, c
 ```text
 sensex-ml-forecast/
 ├── DSE315_Project_MG_21161_SP_21273.ipynb   # Original 44-cell Colab notebook (untouched)
+├── LICENSE                                  # MIT License
 ├── README.md                                # Project showcase & high-level summary
 ├── assets/                                  # Custom architecture diagrams + 6 notebook result plots
 │   ├── pipeline-architecture.png            # End-to-end classical ML pipeline diagram
@@ -179,3 +180,9 @@ sensex-ml-forecast/
 | **[docs/models-and-methodology.md](docs/models-and-methodology.md)** | Mathematical formulations and scikit-learn configurations for Ridge, Random Forest, AdaBoost, commented baselines, LSTM prototype, scaling effects, and metrics. |
 | **[docs/code-walkthrough.md](docs/code-walkthrough.md)** | Complete cell-by-cell guide (Cells 0–43), helper function catalog, exact package dependencies, and an honest technical caveats & gotchas register. |
 | **[docs/experiments-and-results.md](docs/experiments-and-results.md)** | Every quantitative result from GridSearchCV and chronological tests, NSE ablation, leaked-run diagnostics, all 6 extracted visuals, and reproduction steps. |
+
+---
+
+## License
+
+This repository's code, notebook, and documentation are released under the **MIT License** — see [`LICENSE`](LICENSE) for details. Copying, modification, and reuse are permitted with attribution. Market and constituent data retrieved from Yahoo Finance (`yfinance`) and Wikipedia remain subject to their respective terms of use.
